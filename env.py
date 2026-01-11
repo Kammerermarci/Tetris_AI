@@ -154,6 +154,30 @@ class TetrisEnv:
         self.reset(seed=seed)
 
     # -----------------------------
+    # Copy / deepcopy support
+    # -----------------------------
+    def __getstate__(self):
+        """
+        Allow copy.deepcopy(self) without trying to copy pygame module/window/surfaces.
+        Heuristic planning clones the env; rendering objects are irrelevant there.
+        """
+        state = self.__dict__.copy()
+
+        # Drop all pygame/render state (unpickleable)
+        for k in ("_pg", "_window", "_background", "_font", "_title_font", "_menu_font", "_clock"):
+            if k in state:
+                state[k] = None
+
+        # Optional: ensure cloned env never tries to render
+        # (safe even if you leave it unchanged)
+        state["render_mode"] = None
+
+        return state
+
+    def __setstate__(self, state):
+        self.__dict__.update(state)
+
+    # -----------------------------
     # Public API
     # -----------------------------
 

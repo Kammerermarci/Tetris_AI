@@ -10,7 +10,7 @@ def main():
     parser.add_argument("--agent", choices=["random", "heuristic"], default="heuristic")
     parser.add_argument("--seed", type=int, default=0)
     parser.add_argument("--max-steps", type=int, default=20000)
-    parser.add_argument("--sleep", type=float, default=0.0, help="Extra delay per step (seconds). Use to slow down.")
+    parser.add_argument("--sleep", type=float, default=0, help="Extra delay per step (seconds). Use to slow down.")
     args = parser.parse_args()
 
     env = TetrisEnv(seed=args.seed, render_mode="human")
@@ -48,8 +48,7 @@ def main():
 
         obs, reward, done, info = env.step(action)
 
-       # env.render()
-
+        env.render()
 
         if args.sleep > 0:
             time.sleep(args.sleep)
